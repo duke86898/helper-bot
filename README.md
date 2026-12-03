@@ -6,6 +6,10 @@ If you set an API key, free-form questions go to an OpenAI-compatible API or Ant
 
 HelperBot does **not** look at your screen. It has no screen capture, no screenshots, and no reading of other apps’ windows. It also refuses to open or attach to private or incognito browser windows. That is hard-coded. There is no setting for it.
 
+[![Watch how to install HelperBot](https://img.youtube.com/vi/77SUZ5j4NBU/maxresdefault.jpg)](https://www.youtube.com/watch?v=77SUZ5j4NBU)
+
+▶️ Watch how to install HelperBot: https://www.youtube.com/watch?v=77SUZ5j4NBU
+
 ## What you can ask
 
 | Skill | Examples |
