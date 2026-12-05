@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = join(__dirname, '..');
-const SKIP_DIRS = new Set(['node_modules', 'dist', 'coverage', 'release', 'out', 'build', '.git', '.vitest']);
+const SKIP_DIRS = new Set(['node_modules', 'dist', 'coverage', 'release', 'out', 'build', '.git', '.vitest', '.expo', 'web-build']);
 const CODE_EXT = /\.(ts|tsx|js|mjs|cjs|html|css|json|md)$/;
 
 const walk = (dir: string): string[] =>
