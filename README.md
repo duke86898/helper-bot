@@ -1,6 +1,6 @@
 # HelperBot
 
-A small desktop helper for macOS (Windows supported, best-effort). It sits on your desktop as a chat widget: you type a request, it answers. Reminders, notes, math, unit conversions, opening links and apps, web search, clipboard text, and the date and time all work with no account and no API key.
+A small desktop helper for macOS (Windows supported, best-effort). It sits on your desktop as a chat widget: you type a request, it answers. Reminders, notes, math, unit conversions, opening links and apps, web search, clipboard text, and the date and time all work with no account and no API key. The same helper also runs on a phone. See [Run it on your iPhone](#run-it-on-your-iphone).
 
 If you set an API key, free-form questions go to an OpenAI-compatible API or Anthropic. Without a key, those questions get a short explanation and the built-in commands keep working.
 
@@ -65,6 +65,74 @@ npm run check        # typecheck + build + test
 
 `dist/` is build output and is gitignored. Electron downloads its binary on first launch. Packaging and code signing are not set up; `npm start` runs from the source tree.
 
+The phone app has its own checks. From the `mobile` folder, `npm run typecheck` and `npm test`.
+
+## Run it on your iPhone
+
+You do not need an Apple developer account. The phone app is in the `mobile` folder. It uses Expo, and the free Expo Go app runs it.
+
+1. On the iPhone, install **Expo Go** from the App Store.
+2. On the Mac, install Node.js 20 or newer if it is not installed yet.
+3. In Terminal:
+
+```bash
+cd mobile
+npm install
+npx expo start
+```
+
+4. Scan the QR code with the iPhone camera. The phone and the Mac have to be on the same Wi-Fi.
+
+If they are not on the same Wi-Fi, stop the server and run `npx expo start --tunnel`, then scan the new QR code.
+
+The phone app does the same everyday jobs: reminders and timers (they use the phone’s notifications), notes saved on the phone, calculator, unit conversions, opening links, web search, clipboard text, and the date and time. Opening Mac apps and files stays on the desktop app. For free-form answers, open Settings on the phone and paste an API key. The key stays on the device. Nothing here looks at your screen.
+
+## Share it with other people
+
+Three ways. Pick the one that fits.
+
+### A website they can add to their home screen (free)
+
+After this project is on GitHub, turn on Pages:
+
+1. Open the repository on GitHub.
+2. Go to **Settings**, then **Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+
+The next push to `main` publishes the site. The link is:
+
+**https://duke86898.github.io/helper-bot/**
+
+On a phone, open that link in the browser. On an iPhone, tap Share and choose **Add to Home Screen**. On Android, use the browser menu and choose **Add to Home screen** (or Install app). Timers on the website ring while the page is open. The installed iPhone and Android apps can ring after you leave the app.
+
+### Google Play (one-time $25)
+
+Create a Google Play developer account ($25 once) and a free Expo account. From the `mobile` folder, install the Expo build tool if you do not already have it (`npm install -g eas-cli`), then:
+
+```bash
+cd mobile
+eas login
+eas build -p android
+eas submit -p android
+```
+
+The first build asks Expo to create a project for this app. When the build finishes, `eas submit` sends it to Play Console. Finish the store listing there and roll it out.
+
+### Apple App Store ($99 a year)
+
+Enroll in the Apple Developer Program ($99 a year). Apple reviews the app before it appears on the store. From the `mobile` folder:
+
+```bash
+cd mobile
+eas login
+eas build -p ios
+eas submit -p ios
+```
+
+`eas build` signs the app with the Apple account you sign in to. After the build, `eas submit` uploads it to App Store Connect. In App Store Connect, fill in the listing and send it to Apple for review.
+
+The name, icon, and store ids live in `mobile/app.config.ts`. The iOS id is `com.judsonlumber.helperbot` and the Android package is the same. Change both there if you use a different name. Store build options are in `mobile/eas.json`.
+
 ## Configuration
 
 Precedence, low to high: **built-in defaults < `.env` files < process environment < `settings.json`**.
@@ -110,6 +178,10 @@ src/
 ├─ preload/index.ts             contextBridge API
 └─ renderer/widget/             the desktop widget
 tests/                          Vitest: commands, privacy, AI, config, registry, architecture
+mobile/                         Expo app for iPhone, Android, and the website
+  app.config.ts                 name, icon, splash, store ids
+  eas.json                      production store builds
+  src/                          phone UI and the wiring around the desktop skills
 ```
 
 ### Security model
